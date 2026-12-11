@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { tr } from '../../src/i18n/react'
 import { creerStockage } from '../../src/app/stockage'
 import { nouveauSchema } from '../../src/format'
 
@@ -37,7 +38,8 @@ test('quota plein : ok false sans exception', () => {
   const s = nouveauSchema('Un titre assez long pour dépasser la limite')
   const r = st.ecrire('a', s)
   expect(r.ok).toBe(false)
-  if (!r.ok) expect(r.erreurs[0]).toBe('Stockage du navigateur plein ou indisponible')
+  // Le message suit la langue de l'environnement (navigateur, ou Node pendant les tests).
+  if (!r.ok) expect(r.erreurs[0]).toBe(tr('app.stockagePlein'))
 })
 
 test('stockage inaccessible : lecture vide sans exception', () => {
