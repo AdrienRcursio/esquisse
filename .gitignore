@@ -1,0 +1,30 @@
+# Secrets : ne jamais envoyer sur Git
+.env
+.env.local
+.env.*.local
+*.local
+*.pem
+*.key
+
+# Dépendances et fichiers générés
+node_modules/
+dist/
+dist-ssr/
+
+# Journaux
+*.log
+
+# Réglages personnels de Claude et espace de travail des plans
+.claude/settings.local.json
+.superpowers/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+mcp-dist/
+
+# Documents de travail internes
+docs/superpowers/
+CLAUDE.local.md

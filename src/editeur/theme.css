@@ -1,0 +1,174 @@
+/* Thèmes Esquisse : variables sous [data-theme] sur <html>. */
+:root, [data-theme='clair'] {
+  --fond-canevas: #f6f6f3;
+  --points: #cfcfca;
+  --texte: #1f2328;
+  --texte-doux: #6b7280;
+  --trait-lien: #8a9199;
+  --selection: #2f6fed;
+  --panneau: #ffffff;
+  --bordure: #e3e4e6;
+  --champ-saisie: #f7f7f8;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .04);
+  --fond-gris: #ffffff;   --trait-gris: #c5c8cc;
+  --fond-bleu: #e9f1ff;   --trait-bleu: #6e9ff0;
+  --fond-vert: #e5f5eb;   --trait-vert: #55b178;
+  --fond-jaune: #fff5c9;  --trait-jaune: #dcb447;
+  --fond-rouge: #fde7e7;  --trait-rouge: #de6d6d;
+  --fond-violet: #f1e9ff; --trait-violet: #9a6bef;
+  --st-a-valider: #f08c00;
+  --st-validee: #2f9e44;
+  --st-rejetee: #e03131;
+  color-scheme: light;
+}
+[data-theme='sombre'] {
+  --fond-canevas: #0f161d;
+  --points: #26323d;
+  --texte: #e6edf3;
+  --texte-doux: #8b98a5;
+  --trait-lien: #aab5c0;
+  --selection: #5b9bff;
+  --panneau: #151e27;
+  --bordure: #283541;
+  --champ-saisie: #1c2732;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4);
+  --fond-gris: #2a3541;   --trait-gris: #46535f;
+  --fond-bleu: #10233b;   --trait-bleu: #3a7bd5;
+  --fond-vert: #0c2620;   --trait-vert: #1e7a5a;
+  --fond-jaune: #272112;  --trait-jaune: #8c6f3a;
+  --fond-rouge: #2e1619;  --trait-rouge: #b04a52;
+  --fond-violet: #1f0f38; --trait-violet: #7b3be0;
+  --st-a-valider: #ffa94d;
+  --st-validee: #51cf66;
+  --st-rejetee: #ff6b6b;
+  color-scheme: dark;
+}
+
+.couleur-gris   { --fond: var(--fond-gris);   --trait: var(--trait-gris); }
+.couleur-bleu   { --fond: var(--fond-bleu);   --trait: var(--trait-bleu); }
+.couleur-vert   { --fond: var(--fond-vert);   --trait: var(--trait-vert); }
+.couleur-jaune  { --fond: var(--fond-jaune);  --trait: var(--trait-jaune); }
+.couleur-rouge  { --fond: var(--fond-rouge);  --trait: var(--trait-rouge); }
+.couleur-violet { --fond: var(--fond-violet); --trait: var(--trait-violet); }
+
+/* Mise en page de l'éditeur */
+.esq-editeur { display: flex; height: 100%; width: 100%; background: var(--fond-canevas); color: var(--texte); font-size: 14px; }
+.esq-canevas { position: relative; flex: 1; min-width: 0; }
+.esq-mode-creation .react-flow__pane { cursor: crosshair; }
+.esq-editeur .react-flow { --xy-background-color: var(--fond-canevas); --xy-background-pattern-dots-color: var(--points); }
+.esq-editeur .react-flow__attribution { background: transparent; }
+
+/* Barre d'outils */
+.esq-barre-outils { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; background: var(--panneau); border-right: 1px solid var(--bordure); }
+.esq-barre-outils button { width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--texte); font-size: 18px; cursor: pointer; }
+.esq-barre-outils button:hover:not(:disabled) { background: var(--champ-saisie); }
+.esq-barre-outils button.actif { background: var(--selection); color: #fff; }
+.esq-barre-outils button:disabled { opacity: .35; cursor: default; }
+.esq-separateur { height: 1px; background: var(--bordure); margin: 6px 2px; }
+
+/* Nœuds */
+.esq-noeud { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: var(--texte); }
+.esq-texte { padding: 6px 10px; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.3; max-width: 100%; }
+.esq-etape { background: var(--fond); border: 1.5px solid var(--trait); border-radius: 8px; box-shadow: var(--ombre); }
+.esq-debut, .esq-fin { background: var(--fond); border: 1.5px solid var(--trait); border-radius: 50%; box-shadow: var(--ombre); }
+.esq-debut .esq-texte, .esq-fin .esq-texte { font-size: 12.5px; padding: 6px; }
+.esq-fin { border-width: 3px; }
+.esq-decision .esq-losange { position: absolute; inset: 0; overflow: visible; }
+.esq-decision .esq-losange polygon { fill: var(--fond); stroke: var(--trait); stroke-width: 1.5; }
+.esq-decision .esq-texte { position: relative; max-width: 70%; font-size: 13px; }
+.esq-note { background: var(--fond); border: 1px solid var(--trait); border-radius: 2px; box-shadow: 2px 3px 8px rgba(0, 0, 0, .12); align-items: flex-start; justify-content: flex-start; }
+.esq-texte-note { text-align: left; font-size: 13px; }
+.esq-groupe { border: 1.5px dashed var(--trait); border-radius: 12px; background: color-mix(in srgb, var(--fond) 35%, transparent); align-items: flex-start; justify-content: flex-start; }
+.esq-titre-groupe { padding: 6px 12px; font-weight: 600; font-size: 13px; color: var(--texte-doux); }
+.esq-acteur { position: absolute; top: -9px; left: 8px; padding: 0 6px; font-size: 11px; border-radius: 6px; background: var(--texte-doux); color: var(--fond-canevas); }
+.esq-vide { opacity: .5; font-style: italic; }
+
+/* Cartes mentales */
+.esq-idee { background: var(--fond-gris); border: 2px solid var(--trait); border-radius: 10px; box-shadow: var(--ombre); font-weight: 600; font-size: 15px; }
+.esq-branche { justify-content: flex-start; height: 32px; padding: 0 8px; border-radius: 4px; white-space: nowrap; }
+.esq-texte-branche { font: 500 14px system-ui, 'Segoe UI', sans-serif; white-space: nowrap; }
+.esq-branche .esq-saisie { width: 200px; text-align: left; }
+.esq-choisi.esq-idee { box-shadow: 0 0 0 2px var(--selection); }
+.esq-choisi.esq-branche { box-shadow: 0 0 0 1.5px var(--selection); }
+.esq-lien.esq-lien-branche path.react-flow__edge-path { stroke: var(--trait); stroke-width: 2.6; }
+.esq-lien.esq-lien-branche.esq-choisi path.react-flow__edge-path { stroke: var(--selection); stroke-width: 3; }
+
+/* Entités */
+.esq-cylindre .esq-forme { position: absolute; inset: 0; overflow: visible; }
+.esq-cylindre .esq-forme path, .esq-cylindre .esq-forme ellipse { fill: var(--fond); stroke: var(--trait); stroke-width: 1.5; }
+.esq-contenu-cylindre { position: relative; padding-top: 14px; font-weight: 600; font-size: 13px; }
+.esq-detail { justify-content: flex-start; }
+.esq-branches { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.esq-branches path { fill: none; stroke: var(--trait); stroke-width: 2; }
+.esq-boite-entite { position: absolute; left: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: var(--fond-gris); border: 1.5px solid var(--trait); border-radius: 8px; font-weight: 600; box-shadow: var(--ombre); }
+.esq-champ { position: absolute; display: flex; align-items: center; font-size: 13px; white-space: nowrap; }
+
+/* Statut d'hypothèse */
+.statut-a-valider.esq-noeud { outline: 2px dashed var(--st-a-valider); outline-offset: 3px; }
+.statut-validee.esq-noeud { outline: 2px solid var(--st-validee); outline-offset: 3px; }
+.statut-rejetee.esq-noeud { outline: 2px solid var(--st-rejetee); outline-offset: 3px; }
+.statut-rejetee.esq-noeud .esq-texte { text-decoration: line-through; opacity: .7; }
+.esq-decision.esq-noeud[class*='statut-'] { outline: none; }
+.esq-pastille { position: absolute; top: -6px; right: -6px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fond-canevas); }
+.esq-pastille.statut-a-valider { background: var(--st-a-valider); }
+.esq-pastille.statut-validee { background: var(--st-validee); }
+.esq-pastille.statut-rejetee { background: var(--st-rejetee); }
+
+/* Sélection */
+.esq-choisi.esq-etape, .esq-choisi.esq-debut, .esq-choisi.esq-fin, .esq-choisi.esq-note, .esq-choisi.esq-groupe,
+.esq-choisi .esq-boite-entite { box-shadow: 0 0 0 2px var(--selection); }
+.esq-choisi.esq-decision .esq-losange polygon, .esq-choisi.esq-cylindre .esq-forme * { stroke: var(--selection); stroke-width: 2.5; }
+
+/* Points de connexion */
+.esq-poignee.react-flow__handle { width: 9px; height: 9px; background: var(--selection); border: 2px solid var(--fond-canevas); opacity: 0; transition: opacity .1s; }
+.react-flow__node:hover .esq-poignee, .react-flow__node.selected .esq-poignee, .react-flow__handle.connectingfrom, .react-flow__handle.connectingto { opacity: 1; }
+/* Le fond d'un groupe laisse passer les clics vers la carte (glisser = déplacer la vue, même zoomé dans un couloir).
+   Seuls le bandeau du titre (saisir, déplacer, sélectionner) et les poignées de taille réagissent. */
+/* !important : React Flow écrit pointer-events: all en style inline sur chaque nœud. */
+.react-flow__node-groupe, .react-flow__node-groupe .esq-groupe { pointer-events: none !important; }
+.react-flow__node-groupe .esq-titre-groupe, .react-flow__node-groupe .react-flow__resize-control { pointer-events: all; }
+.react-flow__node-groupe .esq-titre-groupe { width: 100%; box-sizing: border-box; cursor: grab; }
+
+/* Saisie sur place */
+.esq-saisie { font: inherit; color: inherit; text-align: inherit; background: var(--panneau); border: 1px solid var(--selection); border-radius: 4px; resize: none; outline: none; width: 100%; box-sizing: border-box; padding: 4px 6px; }
+.esq-champ .esq-saisie { width: 130px; }
+
+/* Liens */
+.esq-lien path.react-flow__edge-path { stroke: var(--trait-lien); stroke-width: 1.6; }
+.esq-lien .esq-pointe { fill: var(--trait-lien); stroke: none; }
+.esq-lien-donnees path.react-flow__edge-path { stroke-dasharray: 6 4; }
+.esq-lien.esq-choisi path.react-flow__edge-path { stroke: var(--selection); stroke-width: 2.2; }
+.esq-lien.esq-choisi .esq-pointe { fill: var(--selection); }
+.esq-etiquette { position: absolute; pointer-events: all; padding: 1px 6px; font-size: 12px; line-height: 1.3; border-radius: 4px; background: var(--fond-canevas); color: var(--texte); white-space: pre-line; overflow-wrap: break-word; text-align: center; width: max-content; max-width: 160px; }
+.esq-etiquette-forte { font-weight: 600; }
+.esq-etiquette-sous { display: block; font-weight: 400; color: var(--texte-doux); }
+.esq-etiquette-donnees { color: var(--texte-doux); font-size: 11px; }
+.esq-sens { font-weight: 600; color: var(--texte); }
+.esq-etiquette .esq-saisie { width: 120px; }
+
+/* Panneau de droite */
+.esq-panneau { width: 270px; flex: none; padding: 14px; overflow-y: auto; background: var(--panneau); border-left: 1px solid var(--bordure); display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.esq-panneau h3 { margin: 0; font-size: 15px; }
+.esq-panneau label { display: flex; flex-direction: column; gap: 4px; color: var(--texte-doux); }
+.esq-panneau input, .esq-panneau select, .esq-panneau textarea { font: inherit; color: var(--texte); background: var(--champ-saisie); border: 1px solid var(--bordure); border-radius: 6px; padding: 5px 7px; }
+.esq-panneau textarea { resize: vertical; }
+.esq-panneau button { font: inherit; color: var(--texte); background: var(--champ-saisie); border: 1px solid var(--bordure); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.esq-panneau button.actif { background: var(--selection); color: #fff; border-color: var(--selection); }
+.esq-libelle { color: var(--texte-doux); }
+.esq-sous-titre { margin: 0; color: var(--texte-doux); }
+.esq-aide { margin: 0; padding-left: 18px; color: var(--texte-doux); line-height: 1.5; }
+.esq-couleurs { display: flex; gap: 6px; }
+.esq-pastille-couleur.esq-pastille-couleur { width: 24px; height: 24px; padding: 0; border-radius: 50%; background: var(--fond); border: 2px solid var(--trait); }
+.esq-panneau .esq-pastille-couleur.actif { background: var(--fond); border-color: var(--trait); outline: 2px solid var(--selection); outline-offset: 2px; }
+.esq-bascule { display: flex; gap: 6px; }
+.esq-champs { display: flex; flex-direction: column; gap: 8px; }
+.esq-ligne-champ { display: grid; grid-template-columns: 1fr 86px; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--bordure); }
+.esq-ligne-champ .esq-actions-champ { grid-column: 2; grid-row: 2; display: flex; gap: 2px; }
+.esq-ligne-champ .esq-actions-champ button { padding: 2px 5px; }
+.esq-ligne-champ > input:last-child { grid-column: 1; grid-row: 2; }
+.esq-ajout-champ { display: flex; gap: 6px; }
+.esq-ajout-champ input { flex: 1; min-width: 0; }
+.esq-cases { display: flex; flex-direction: column; gap: 4px; }
+.esq-case.esq-case { flex-direction: row; align-items: center; gap: 6px; color: var(--texte); }
+
+.esq-erreur { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: var(--st-rejetee); color: #fff; box-shadow: var(--ombre); z-index: 10; }

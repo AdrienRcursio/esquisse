@@ -1,0 +1,40 @@
+{
+  "format": "esquisse",
+  "version": 1,
+  "titre": "Invoice reminders",
+  "description": "Draft of the unpaid invoice reminder process at Acme Supplies (fictitious company), to validate in a workshop.",
+  "noeuds": [
+    { "id": "g1", "type": "groupe", "texte": "Accounting" },
+    { "id": "g2", "type": "groupe", "texte": "Sales" },
+    { "id": "n1", "type": "debut", "texte": "Invoice due date passed", "parent": "g1" },
+    { "id": "n2", "type": "etape", "texte": "List unpaid invoices", "acteur": "Accountant", "parent": "g1" },
+    { "id": "n3", "type": "etape", "texte": "Send reminder email", "acteur": "Accountant", "parent": "g1", "statut": "a-valider", "commentaire": "Is it sent at D+7 or D+15?" },
+    { "id": "n4", "type": "decision", "texte": "Paid within 10 days?", "parent": "g1" },
+    { "id": "n5", "type": "etape", "texte": "Call the customer", "acteur": "Account manager", "parent": "g2" },
+    { "id": "n6", "type": "fin", "texte": "Invoice settled", "parent": "g1" },
+    { "id": "e1", "type": "entite", "texte": "Customer", "champs": [
+      { "nom": "name", "type": "texte" },
+      { "nom": "email", "type": "texte" },
+      { "nom": "account_manager", "type": "texte" }
+    ] },
+    { "id": "e2", "type": "entite", "texte": "Invoice", "champs": [
+      { "nom": "number", "type": "texte" },
+      { "nom": "amount", "type": "montant" },
+      { "nom": "due_date", "type": "date" },
+      { "nom": "reminders_sent", "type": "nombre" }
+    ] },
+    { "id": "nt", "type": "note", "texte": "Reminder templates are in the shared drive." }
+  ],
+  "liens": [
+    { "id": "l1", "de": "n1", "vers": "n2" },
+    { "id": "l2", "de": "n2", "vers": "n3" },
+    { "id": "l3", "de": "n3", "vers": "n4" },
+    { "id": "l4", "de": "n4", "vers": "n6", "texte": "Yes" },
+    { "id": "l5", "de": "n4", "vers": "n5", "texte": "No" },
+    { "id": "l6", "de": "n5", "vers": "n4" },
+    { "id": "d1", "de": "e2", "vers": "n2", "nature": "donnees", "sens": "lecture", "champs": ["number", "amount", "due_date"] },
+    { "id": "d2", "de": "n3", "vers": "e2", "nature": "donnees", "sens": "ecriture", "champs": ["reminders_sent"] },
+    { "id": "d3", "de": "e1", "vers": "n3", "nature": "donnees", "sens": "lecture", "champs": ["email"] },
+    { "id": "r1", "de": "e1", "vers": "e2", "nature": "relation", "cardinalite": "1-N" }
+  ]
+}
