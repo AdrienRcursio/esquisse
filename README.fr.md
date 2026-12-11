@@ -106,7 +106,7 @@ npm run build:mcp  # mcp-dist/esquisse-mcp.mjs, le connecteur
 
 Les tickets et les propositions de modification sont les bienvenus.
 
-**Versions** : pousser un tag `v*` lance `.github/workflows/release.yml`, qui construit et joint `esquisse.html` et `esquisse-mcp.mjs`. Méthode manuelle : `npm run build`, `npm run build:mcp`, puis `gh release create vX.Y.Z dist/index.html mcp-dist/esquisse-mcp.mjs`. La démo en ligne est republiée à chaque push sur `main`.
+**Versions** : pousser un tag `v*` lance `.github/workflows/release.yml`, qui construit et joint `esquisse.html` et `esquisse-mcp.mjs`. Méthode manuelle : `npm run build` et `npm run build:mcp`, puis copier `dist/index.html` en `esquisse.html`, `dist/licenses.md` en `licenses-app.md` et `mcp-dist/licenses.md` en `licenses-mcp.md`, et lancer `gh release create vX.Y.Z esquisse.html mcp-dist/esquisse-mcp.mjs licenses-app.md licenses-mcp.md`. La démo en ligne est republiée à chaque push sur `main`.
 
 ## Licence
 

@@ -13,6 +13,7 @@ import {
   retrouverDossier, supprimerFichier, type Dossier, type EntreeFichier,
 } from './dossier'
 import { creerStockage } from './stockage'
+import { estSingulier } from '../i18n'
 import { langueCourante, tr, useLangue, useT } from '../i18n/react'
 import './app.css'
 
@@ -189,6 +190,9 @@ export function App() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('esquisse:theme', theme) } catch { /* rien */ }
   }, [theme])
+
+  // Un message affiché dans l'ancienne langue disparaît au changement de langue.
+  useEffect(() => setMessage(null), [langue])
 
   useEffect(() => {
     if (!message) return
@@ -510,6 +514,7 @@ function DialogueEntites({ sources, lire, onFermer, onImporter }: {
   const source = idSource ? lire(idSource) : null
   const entites = source?.noeuds.filter((n) => n.type === 'entite') ?? []
   const t = useT()
+  const [langue] = useLangue()
   return (
     <Dialogue titre={t('app.entitesTitre')} onFermer={onFermer}>
       <label className="app-champ">{t('app.schemaSource')}
@@ -531,7 +536,7 @@ function DialogueEntites({ sources, lire, onFermer, onImporter }: {
                 if (c.has(e.id)) c.delete(e.id)
                 else c.add(e.id)
                 setChoisies(c)
-              }} /> {e.texte} <em>({t('app.nbChamps', { n: e.champs?.length ?? 0 })})</em>
+              }} /> {e.texte} <em>({t(estSingulier(langue, e.champs?.length ?? 0) ? 'app.unChamp' : 'app.nbChamps', { n: e.champs?.length ?? 0 })})</em>
             </label>
           ))}
         </div>

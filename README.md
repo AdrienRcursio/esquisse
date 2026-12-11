@@ -108,7 +108,7 @@ npm run build:mcp  # mcp-dist/esquisse-mcp.mjs, the connector
 
 Code names are in French. Issues and pull requests are welcome.
 
-**Releases** are automatic: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds and attaches `esquisse.html` and `esquisse-mcp.mjs`. Manual alternative: `npm run build`, `npm run build:mcp`, then `gh release create vX.Y.Z dist/index.html mcp-dist/esquisse-mcp.mjs`. The online demo is redeployed on every push to `main`.
+**Releases** are automatic: pushing a `v*` tag runs `.github/workflows/release.yml`, which builds and attaches `esquisse.html` and `esquisse-mcp.mjs`. Manual alternative: `npm run build` and `npm run build:mcp`, copy `dist/index.html` to `esquisse.html`, `dist/licenses.md` to `licenses-app.md` and `mcp-dist/licenses.md` to `licenses-mcp.md`, then run `gh release create vX.Y.Z esquisse.html mcp-dist/esquisse-mcp.mjs licenses-app.md licenses-mcp.md`. The online demo is redeployed on every push to `main`.
 
 ## License
 

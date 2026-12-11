@@ -7,9 +7,9 @@ import {
 } from '../format'
 import type { Langue } from '../i18n'
 
-/** Langue du texte rendu par lire_schema : français seulement si ESQUISSE_LANG vaut « fr », anglais sinon. */
+/** Langue du texte rendu par lire_schema : français si ESQUISSE_LANG vaut « fr » (casse et espaces ignorés), anglais sinon. */
 export function langueConnecteur(env: string | undefined): Langue {
-  return env === 'fr' ? 'fr' : 'en'
+  return env?.trim().toLowerCase() === 'fr' ? 'fr' : 'en'
 }
 
 // Messages du connecteur : toujours en anglais (Claude répond dans la langue de l'utilisateur).

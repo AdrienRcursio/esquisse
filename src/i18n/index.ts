@@ -20,6 +20,9 @@ export function traduire(langue: Langue, cle: Cle, vars?: Variables): string {
 /** Vrai si le texte est une clé connue (pour traduire une valeur du format, ex. un type de champ). */
 export const estCle = (c: string): c is Cle => Object.prototype.hasOwnProperty.call(fr, c)
 
+/** Accord au singulier : en français pour 0 et 1, en anglais pour 1 seulement. */
+export const estSingulier = (langue: Langue, n: number): boolean => (langue === 'fr' ? n <= 1 : n === 1)
+
 const estLangue = (v: unknown): v is Langue => v === 'fr' || v === 'en'
 
 /** Choix enregistré s'il est valide, sinon langue du navigateur : français si elle commence par « fr », anglais sinon. */

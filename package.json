@@ -1,7 +1,7 @@
 {
   "name": "esquisse",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Diagram editor for workflows, data models and mind maps, with an MCP connector for Claude. French and English.",
   "license": "MIT",
   "author": "Adrien Reymond, Cursio (https://cursio.fr)",

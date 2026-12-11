@@ -31,7 +31,7 @@ function contientId(errs: string[], id: string) {
 }
 
 describe('import-export', () => {
-  test("l'exemple du §5 de la spécification est valide", () => {
+  test("l'exemple de référence du format (docs/FORMAT.md) est valide", () => {
     const exemple = {
       format: 'esquisse', version: 1, titre: 'Traitement des commandes',
       description: 'Brouillon AS-IS, atelier du 23/11',

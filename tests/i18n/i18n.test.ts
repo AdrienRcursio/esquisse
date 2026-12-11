@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { en } from '../../src/i18n/en'
 import { fr } from '../../src/i18n/fr'
-import { creerMagasinLangue, langueDepart, traduire, type Cle } from '../../src/i18n'
+import { creerMagasinLangue, estSingulier, langueDepart, traduire, type Cle } from '../../src/i18n'
 
 function zoneMemoire() {
   const m = new Map<string, string>()
@@ -63,5 +63,16 @@ describe('magasin de langue', () => {
     fin()
     m.changer('fr')
     expect(appels).toBe(1)
+  })
+})
+
+describe('singulier ou pluriel', () => {
+  test('français : 0 et 1 au singulier ; anglais : 1 seulement', () => {
+    expect([0, 1, 2].map((n) => estSingulier('fr', n))).toEqual([true, true, false])
+    expect([0, 1, 2].map((n) => estSingulier('en', n))).toEqual([false, true, false])
+  })
+  test('nombre de champs', () => {
+    expect(traduire('en', 'app.unChamp', { n: 1 })).toBe('1 field')
+    expect(traduire('fr', 'app.unChamp', { n: 0 })).toBe('0 champ')
   })
 })

@@ -249,4 +249,5 @@ export const en: Record<keyof typeof fr, string> = {
   'panneau.champsConcernes': "Fields involved",
   'panneau.tous': "all",
   'panneau.entiteSansChamp': "The entity has no fields yet.",
+  'app.unChamp': "{n} field",
 }

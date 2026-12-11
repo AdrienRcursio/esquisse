@@ -24,7 +24,7 @@ const repondre = (r: Resultat<string>, succes: (v: string) => string) =>
 const versTexte = (s: unknown) => (typeof s === 'string' ? s : JSON.stringify(s))
 const SCHEMA = z.union([z.string(), z.record(z.string(), z.any())]).describe('The complete diagram in Esquisse format (see aide_format_esquisse).')
 
-const serveur = new McpServer({ name: 'esquisse', version: '1.1.0' })
+const serveur = new McpServer({ name: 'esquisse', version: '1.1.1' })
 
 serveur.registerTool('aide_format_esquisse', {
   title: 'Esquisse format',

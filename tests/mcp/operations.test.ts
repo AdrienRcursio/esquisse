@@ -90,9 +90,9 @@ describe('opérations du connecteur', () => {
 })
 
 describe('langue du connecteur', () => {
-  test('ESQUISSE_LANG : fr seulement si demandé, anglais sinon', () => {
-    expect(langueConnecteur('fr')).toBe('fr')
-    for (const v of [undefined, '', 'xx', 'FR-fr']) expect(langueConnecteur(v)).toBe('en')
+  test('ESQUISSE_LANG : fr (casse et espaces ignorés) seulement si demandé, anglais sinon', () => {
+    for (const v of ['fr', 'FR', ' fr ', 'Fr']) expect(langueConnecteur(v)).toBe('fr')
+    for (const v of [undefined, '', 'xx', 'fr-FR', 'en']) expect(langueConnecteur(v)).toBe('en')
   })
 
   test('texte pour Claude dans la langue choisie', () => {

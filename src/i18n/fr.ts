@@ -247,4 +247,5 @@ export const fr = {
   'panneau.champsConcernes': "Champs concernés",
   'panneau.tous': "tous",
   'panneau.entiteSansChamp': "L'entité n'a pas encore de champ.",
+  'app.unChamp': "{n} champ",
 } as const

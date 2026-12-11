@@ -28,3 +28,6 @@ mcp-dist/
 # Documents de travail internes
 docs/superpowers/
 CLAUDE.local.md
+
+# Réglages locaux de Claude Code
+.claude/launch.json
